@@ -42,6 +42,14 @@ body {
     border-radius: 8px;
 }
 
+.about-section {
+    padding: 50px 20px;
+    max-width: 1000px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+}
+
 h1 {
     color: #075589;
     font-size: 36px;
@@ -133,12 +141,14 @@ button:hover {
     border: 1px solid #dddddd;
     border-left: 4px solid #1b529e;
     text-align: center;
-    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-card:hover {
     background-color: #0ccbb1;
     color: #ffffff;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .project-card h3 {
@@ -230,12 +240,26 @@ button:focus {
     outline-offset: 2px;
 }
 
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip-link:focus {
+    left: 10px;
+    top: 10px;
+    z-index: 1000;
+    background-color: white;
+    padding: 10px;
+}
+
 body.dark {
     background-color: #222222;
     color: #ffffff;
 }
 
-body.dark .section {
+body.dark .section,
+body.dark .about-section {
     background-color: #333333;
     color: #ffffff;
 }
@@ -289,7 +313,8 @@ body.dark #charCount {
         font-size: 14px;
     }
 
-    .section {
+    .section,
+    .about-section {
         margin: 15px;
         padding: 25px 15px;
     }
@@ -323,7 +348,8 @@ body.dark #charCount {
         grid-template-columns: 1fr;
     }
 
-    .section {
+    .section,
+    .about-section {
         margin: 10px;
         padding: 20px 15px;
     }
